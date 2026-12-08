@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#f6f2ea" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#151311" media="(prefers-color-scheme: dark)">
+  <title>Pulso Local · Noticias en el mapa</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="skip" href="#panel">Saltar al panel de noticias</a>
+  <div class="loader" id="loader" role="status" aria-live="polite" aria-busy="true">
+    <span class="logo" aria-hidden="true">●</span>
+    <p class="loader-title">Tomando el pulso a las noticias…</p>
+    <p class="loader-sub">Cargando el mapa y los titulares</p>
+  </div>
+
+  <header class="top">
+    <div class="brand">
+      <span class="logo" aria-hidden="true">●</span>
+      <div>
+        <h1>Pulso Local</h1>
+        <p class="sub" id="updated">Cargando noticias…</p>
+      </div>
+    </div>
+    <div class="search" role="search">
+      <input id="search" type="search" placeholder="Busca un municipio o provincia…" autocomplete="off" spellcheck="false"
+        aria-label="Buscar lugar" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="sugg">
+      <ul class="sugg" id="sugg" role="listbox" aria-label="Lugares que coinciden" hidden></ul>
+    </div>
+  </header>
+
+  <div class="filters">
+    <nav class="cats" id="cats" aria-label="Filtrar por categoría"></nav>
+    <div class="opts">
+      <select id="range" aria-label="Periodo">
+        <option value="24">Últimas 24 h</option>
+        <option value="48">Últimas 48 h</option>
+        <option value="168" selected>Últimos 7 días</option>
+      </select>
+      <label class="strict"><input type="checkbox" id="strict"> Solo si el titular nombra el lugar</label>
+    </div>
+  </div>
+
+  <div class="stale" id="stale" role="status" hidden></div>
+
+  <main class="layout">
+    <section class="map-wrap" aria-label="Mapa">
+      <svg id="map" role="img" aria-label="Mapa de España con noticias por zona"></svg>
+      <div class="legend" id="legend"></div>
+      <div class="zoom-ctrl">
+        <button type="button" id="zin" aria-label="Acercar" title="Acercar">+</button>
+        <button type="button" id="zout" aria-label="Alejar" title="Alejar">−</button>
+        <button type="button" id="zreset" aria-label="Ver toda España" title="Ver toda España">⟲</button>
+      </div>
+      <div class="tooltip" id="tip" role="tooltip" hidden></div>
+    </section>
+
+    <aside class="panel" id="panel" aria-label="Noticias del lugar seleccionado" tabindex="-1">
+      <ol class="crumbs" id="crumbs" aria-label="Estás en"></ol>
+      <h2 id="place-name">España</h2>
+      <p class="place-meta" id="place-meta"></p>
+      <button type="button" class="share" id="share" hidden>Copiar enlace</button>
+      <div id="place-body"></div>
+      <footer class="panel-foot">
+        <p>Titulares y enlaces a los medios originales; Pulso Local no reproduce el contenido.</p>
+        <p>Las noticias se asignan a cada lugar de forma automática y puede haber errores. Cartografía: IGN (vía es-atlas).</p>
+      </footer>
+    </aside>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/d3@7"></script>
+  <script src="https://cdn.jsdelivr.net/npm/topojson-client@3"></script>
+  <script src="https://cdn.jsdelivr.net/npm/d3-composite-projections@1.4.0/d3-composite-projections.min.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

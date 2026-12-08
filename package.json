@@ -1,0 +1,17 @@
+{
+  "name": "mapa-noticias-local",
+  "version": "0.0.1",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "geo": "node scripts/build-geo.mjs",
+    "news": "node scripts/fetch-news.mjs",
+    "serve": "node scripts/serve.mjs"
+  },
+  "dependencies": {
+    "fast-xml-parser": "^5.12.1",
+    "topojson-client": "^3.1.0",
+    "topojson-server": "^3.0.1",
+    "topojson-simplify": "^3.0.3"
+  }
+}

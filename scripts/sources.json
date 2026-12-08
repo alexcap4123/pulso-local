@@ -1,0 +1,32 @@
+{
+  "_comment": "Feeds RSS de medios de la Comunidad de Madrid (comprobados con peticiones reales en dic. 2026). paged: feed WordPress que admite ?paged=N para cubrir los últimos días. place: municipio por defecto (medio de un solo pueblo). google: nombre con el que aparece el medio en Google News (sus resultados 'media' se descartan porque ya los asignamos desde el RSS).",
+  "feeds": [
+    { "name": "El Mundo (Madrid)", "url": "https://e00-elmundo.uecdn.es/elmundo/rss/madrid.xml", "google": ["El Mundo"] },
+    { "name": "El País (Madrid)", "url": "https://feeds.elpais.com/mrss-s/list/ep/site/elpais.com/section/espana/subsection/madrid", "google": ["EL PAÍS", "El País"] },
+    { "name": "ABC (Madrid)", "url": "https://www.abc.es/rss/2.0/espana/madrid/", "google": ["ABC", "ABC Madrid"] },
+    { "name": "20minutos (Madrid)", "url": "https://www.20minutos.es/rss/madrid/", "google": ["20minutos", "20 Minutos"] },
+    { "name": "Europa Press (Madrid)", "url": "https://www.europapress.es/rss/rss.aspx?ch=00289", "google": ["Europa Press"] },
+    { "name": "Telemadrid", "url": "https://www.telemadrid.es/rss/", "google": ["Telemadrid"] },
+    { "name": "elDiario.es (Madrid)", "url": "https://www.eldiario.es/rss/madrid/", "google": ["elDiario.es"] },
+    { "name": "Madridinforma", "url": "https://madridinforma.es/feed/", "paged": true, "google": ["Madridinforma"] },
+    { "name": "Gaceta de Madrid", "url": "https://gacetademadrid.es/feed/", "paged": true, "google": ["Gaceta de Madrid"] },
+    { "name": "Madrid es Noticia", "url": "https://www.madridesnoticia.es/feed/", "paged": true, "google": ["Madrid es Noticia"] },
+    { "name": "Espacio Diario", "url": "https://www.espaciodiario.es/feed/", "paged": true, "google": ["Espacio Diario"] },
+    { "name": "El Resurgir de Madrid", "url": "https://elresurgirdemadrid.com/feed/", "paged": true, "google": ["El Resurgir de Madrid"] },
+    { "name": "Noticias para Municipios", "url": "https://noticiasparamunicipios.com/feed/", "paged": true, "google": ["Noticias para Municipios"] },
+    { "name": "Crónica Norte", "url": "https://www.cronicanorte.es/feed", "paged": true, "google": ["Cronica Norte", "Crónica Norte"] },
+    { "name": "Madrid Norte 24 horas", "url": "https://www.madridnorte24horas.com/rss/", "google": ["Madrid Norte 24 horas"] },
+    { "name": "La Voz de la Sierra", "url": "https://lavozdelasierra.es/feed/", "paged": true, "google": ["La Voz de la Sierra"] },
+    { "name": "MiraCorredor", "url": "https://www.miracorredor.tv/rss/", "google": ["MiraCorredor"] },
+    { "name": "Henares al Día", "url": "https://henaresaldia.com/feed/", "paged": true, "google": ["Henares al Día"] },
+    { "name": "El Distrito", "url": "https://eldistrito.es/feed/", "paged": true, "place": "Madrid", "google": ["El Distrito"] },
+    { "name": "Diario de Torrejón", "url": "https://www.diariodetorrejon.es/feed/", "paged": true, "place": "Torrejón de Ardoz", "google": ["Diario de Torrejón"] },
+    { "name": "Diario de Rivas", "url": "https://www.diarioderivas.es/feed/", "paged": true, "place": "Rivas-Vaciamadrid", "google": ["Diario de Rivas"] },
+    { "name": "Dream Alcalá", "url": "https://www.dream-alcala.com/feed/", "paged": true, "place": "Alcalá de Henares", "google": ["Dream Alcalá"] },
+    { "name": "Alcalá Hoy", "url": "https://www.alcalahoy.es/feed/", "paged": true, "place": "Alcalá de Henares", "google": ["Alcalá Hoy"] },
+    { "name": "Majadahonda Magazin", "url": "https://majadahondamagazin.es/feed/", "paged": true, "place": "Majadahonda", "google": ["Majadahonda Magazin"] },
+    { "name": "La Voz de Parla", "url": "https://www.lavozdeparla.es/feed/", "paged": true, "place": "Parla", "google": ["La Voz de Parla"] },
+    { "name": "Getafe Capital", "url": "https://www.getafecapital.com/feed/", "paged": true, "place": "Getafe", "google": ["Getafe Capital"] },
+    { "name": "Leganés Activo", "url": "https://leganesactivo.com/feed/", "paged": true, "place": "Leganés", "google": ["Leganés Activo"] }
+  ]
+}
