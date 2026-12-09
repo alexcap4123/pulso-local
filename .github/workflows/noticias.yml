@@ -1,0 +1,55 @@
+name: Recoger noticias y publicar
+
+on:
+  schedule:
+    - cron: '*/30 * * * *'   # cada 30 minutos (GitHub puede retrasarlo unos minutos)
+  workflow_dispatch:          # botón "Run workflow" para lanzarlo a mano
+    inputs:
+      batch:
+        description: 'Municipios del lote rotativo (además de provincias y Madrid)'
+        required: false
+        default: '600'
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Recoger noticias (por turnos)
+        env:
+          # Estado previo: la propia web publicada (Actions no guarda archivos entre ejecuciones).
+          # Si el repositorio se llama USUARIO.github.io, cambia esta línea por https://USUARIO.github.io/data/news/
+          PREV_DATA_URL: https://${{ github.repository_owner }}.github.io/${{ github.event.repository.name }}/data/news/
+          BATCH: ${{ github.event.inputs.batch || '600' }}
+          MAX_SECONDS: '320'
+        run: npm run news
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: public
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4
